@@ -1,0 +1,212 @@
+@font-face {
+    font-family: "XtreemFat";
+    src: url("fonts/XtreemFat_PERSONAL_USE.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    color: aliceblue;
+    margin: 0;
+    padding: 0;
+}
+
+.topo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 100vh;
+    font-size: 20px;
+    background: url("imagens/fundo.jpg") center / cover no-repeat;
+}
+
+.stay {
+    color: red;
+}
+
+#title {
+    font-family: "XtreemFat", sans-serif;
+    font-size: 60px;
+}
+
+.gallery {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.cards {
+    display: flex;
+    gap: 25px;
+    padding: 20px 0;
+    list-style: none;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    overflow-y: visible;
+    position: relative;
+    z-index: 1;
+}
+
+.cards li {
+  flex: 0 0 280px;
+  height: 320px;
+
+  /* GLASS */
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(22px);
+
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  transition: all 0.4s ease;
+
+  /* MUITO IMPORTANTE */
+  overflow: visible;
+  position: relative;
+}
+
+
+.cards li.center::after {
+  box-shadow:
+    0 0 14px rgb(255, 50, 78),
+    0 0 34px rgba(190, 0, 63, 0.9),
+    0 0 70px rgba(255, 0, 0, 0.8);
+}
+
+
+.cards li:not(.center) {
+    opacity: 0.78;
+    transform: scale(0.92);
+}
+
+.card-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+}
+
+.card-icon {
+    font-size: 4.5rem;
+    margin-bottom: 20px;
+}
+
+.card-info h3 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.card-info p {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+}
+
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: none;
+    background: rgba(122, 0, 0, 0.95);
+    border-radius: 50%;
+    font-size: 1.6rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: 0.3s;
+    z-index: 20;
+}
+
+.nav-btn:hover {
+    transform: translateY(-50%) scale(1.12);
+}
+
+.prev { left: 0; }
+.next { right: 0; }
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .cards li { flex: 0 0 240px; }
+    .cards li.center {
+        flex: 0 0 280px;
+        transform: scale(1.08);
+    }
+}
+.gallery {
+  position: relative;
+  padding: 40px 60px;
+}
+
+.cards {
+  overflow-x: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 999;
+  pointer-events: auto;
+}
+
+.cards li.center::after {
+  box-shadow:
+    0 0 12px rgba(248, 54, 54, 0.9),
+    0 0 30px rgba(168, 0, 0, 0.8),
+    0 0 60px rgba(255, 0, 0, 0.7);
+}
+@media (max-width: 768px) {
+  .glass::after {
+    box-shadow:
+      0 0 6px rgba(255, 0, 0, 0.5),
+      0 0 14px rgba(105, 0, 0, 0.4);
+  }
+}
+.glass {
+  position: relative;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(22px);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* NEON BORDER GLOW */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+
+  box-shadow:
+    0 0 8px rgba(255, 0, 0, 0.7),
+    0 0 18px rgba(168, 0, 0, 0.6),
+    0 0 36px rgba(99, 0, 0, 0.582);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: -1;
+}
